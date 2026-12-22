@@ -3,207 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Denis Yunda Putri Kurnia Portfolio | Front-end Developer & Videographer</title>
+    <title>Denis Yunda Putri Kurnia Portfolio | 8-Bit Retro Developer</title>
     
+    <!-- Favicon -->
     <link rel="icon" type="image/png" href="images/favicon.png">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS (Pengganti Bootstrap agar lebih mudah custom shadow 8-bit) -->
+    <script src="https://cdn.tailwindcss.com"></script>
     
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts: Press Start 2P & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Typed.js -->
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
 
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="#hero">Denis Yunda</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                </ul>
-            </div>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased selection:bg-pink-500 selection:text-white">
+
+    <!-- Sound Element -->
+    <audio id="click-sound" src="assets/sounds/mouse-click.mp3" preload="auto"></audio>
+    <div class="scanlines"></div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="fixed top-0 w-full z-50 bg-[#211c47] border-b-4 border-black px-4 md:px-8 py-4 flex flex-col md:flex-row justify-between items-center shadow-[0_4px_0_0_rgba(0,0,0,1)]">
+        <a href="#hero" class="text-[#ffeb3b] text-sm md:text-lg text-shadow clickable mb-2 md:mb-0">Denis Yunda</a>
+        <div class="flex flex-wrap justify-center gap-4 text-[0.6rem] md:text-xs">
+            <a href="#hero" class="nav-link text-white clickable transition-colors">Home</a>
+            <a href="#about" class="nav-link text-white clickable transition-colors">About</a>
+            <a href="#services" class="nav-link text-white clickable transition-colors">Services</a>
+            <a href="#portfolio" class="nav-link text-white clickable transition-colors">Portfolio</a>
+            <a href="#contact" class="nav-link text-white clickable transition-colors">Contact</a>
         </div>
     </nav>
 
-    <header class="hero-section d-flex align-items-center justify-content-center text-white text-center" id="hero">
-        <div class="container" data-aos="zoom-in">
-            <h1 class="display-3 fw-bold">Hello, I'm Denis Yunda Putri Kurnia!</h1>
-            <p class="lead my-4"><span id="typed-text"></span></p>
-            <a href="#portfolio" class="btn btn-lg btn-outline-light hero-cta-btn">View My Work <i class="fas fa-arrow-right ms-2"></i></a>
+    <!-- ================= HERO SECTION ================= -->
+    <header id="hero" class="min-h-screen flex items-center justify-center pt-20 px-4 text-center">
+        <div class="max-w-8xl">
+            <h1 class="text-2xl md:text-4xl lg:text-5xl font-bold leading-relaxed mb-6 text-[#ffeb3b] text-shadow-lg">
+                Hello, I'm Denis Yunda Putri Kurnia!
+            </h1>
+            <p class="text-xs md:text-sm text-white bg-black border-2 border-white inline-block px-4 py-2 mb-10">
+                > <span id="typed-text"></span><span class="animate-pulse">_</span>
+            </p>
+            <br>
+            <a href="#portfolio" class="pixel-btn py-3 px-6 text-xs md:text-sm hover:bg-white hover:text-black">
+                View My Work <i class="fas fa-arrow-right ml-2"></i>
+            </a>
         </div>
     </header>
 
-    <section id="about" class="py-5">
-        <div class="container">
-            <div class="text-center mb-5" data-aos="fade-up">
-                <h2 class="section-title">About Me</h2>
-                <hr class="title-hr">
+    <!-- ================= ABOUT SECTION ================= -->
+    <section id="about" class="py-20 px-4 md:px-8 bg-[#211c47] border-y-4 border-black">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-[#ffeb3b] text-xl md:text-2xl text-shadow mb-4">About Me</h2>
+                <div class="h-1 w-16 bg-[#ff69b4] mx-auto"></div>
             </div>
-            <div class="row align-items-center">
-                <div class="col-lg-4 mb-4 mb-lg-0 text-center" data-aos="fade-right" data-aos-delay="100">
-                    <img src="images/denis.jpeg" alt="Denis Yunda profile picture" class="img-fluid rounded-circle shadow-lg about-img">
+            
+            <div class="flex flex-col md:flex-row items-center gap-10">
+                <div class="w-48 h-48 md:w-64 md:h-64 shrink-0 rounded-full border-4 border-black overflow-hidden shadow-[8px_8px_0_0_rgba(0,0,0,1)] bg-gray-300">
+                    <img src="images/denis.jpeg" alt="Denis Yunda profile picture" class="w-full h-full object-cover">
                 </div>
-                <div class="col-lg-8" data-aos="fade-left" data-aos-delay="200">
-                    <h3 class="mb-3 fw-light">Hello, I'm <span class="fw-bold primary-text">Denis Yunda Putri Kurnia</span>.</h3>
-                    <p class="lead text-muted">As an <span class="fw-semibold">Informatics Engineering student currently in my 6th semester at Pamulang University</span>, I believe in the power of visuals and technology to tell compelling stories. This belief fuels my dedication as a Front-End Developer, where I focus on designing and building websites that are not only functional but also visually delightful.</p>
-                    <p class="text-muted">Beyond the world of code, the camera lens is my close companion. I am active as a <span class="fw-semibold">freelance Videographer, Camera Operator, and Video Editor</span>. In these roles, I find joy in framing the world, capturing emotions, and transforming them into impactful visual narratives. Whether I'm developing an elegant user interface or producing cinematic video, my goal is always the same: to create memorable, high-quality work.</p>
-                    <div class="mt-4">
-                        <a href="#contact" class="btn btn-primary-custom me-2">Contact Me</a>
-                        <a href="assets/CV-DenisYundaPutriKurnia.pdf" class="btn btn-outline-primary-custom" target="_blank" download="CV_DenisYunda.pdf">Download CV <i class="fas fa-download ms-2"></i></a>
+                <div>
+                    <h3 class="text-sm md:text-base text-shadow mb-4">
+                        Hello, I'm <span class="text-[#ffeb3b]">Denis Yunda Putri Kurnia</span>.
+                    </h3>
+                    <div class="font-body text-gray-300 mb-6 space-y-4">
+                        <p>As an <strong>Informatics Engineering student currently in my final year at Pamulang University</strong>, I believe in the power of visuals and technology to tell compelling stories. This belief fuels my dedication as a Front-End Developer, where I focus on designing and building websites that are not only functional but also visually delightful.</p>
+                        <p>Beyond the world of code, the camera lens is my close companion. I am active as a <strong>freelance Videographer, Camera Operator, and Video Editor</strong>. In these roles, I find joy in framing the world, capturing emotions, and transforming them into impactful visual narratives. Whether I'm developing an elegant user interface or producing cinematic video, my goal is always the same: to create memorable, high-quality work.</p>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="services" class="py-5 bg-light-custom">
-        <div class="container">
-            <div class="text-center mb-5" data-aos="fade-up">
-                <h2 class="section-title">Services & Expertise</h2>
-                <hr class="title-hr">
-            </div>
-            <div class="row text-center g-4 justify-content-center">
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="service-card p-4 shadow-sm h-100">
-                        <div class="service-icon mb-3"> <i class="fas fa-laptop-code fa-3x"></i> </div>
-                        <h4 class="fw-semibold mb-2">Front-End Development</h4>
-                        <p class="text-muted">Crafting responsive, modern websites and intuitive user interfaces. My work focuses on bringing designs to life with clean code for a seamless user experience across all devices.</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                    <div class="service-card p-4 shadow-sm h-100">
-                        <div class="service-icon mb-3"> <i class="fas fa-video fa-3x"></i> </div>
-                        <h4 class="fw-semibold mb-2">Videography</h4>
-                        <p class="text-muted">Producing compelling video content from concept to final cut. I specialize in storytelling through motion for promotional material, events, or creative projects.</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
-                    <div class="service-card p-4 shadow-sm h-100">
-                        <div class="service-icon mb-3"> <i class="fas fa-camera-retro fa-3x"></i> </div>
-                        <h4 class="fw-semibold mb-2">Camera Operation</h4>
-                        <p class="text-muted">Providing skilled camera operation with a keen eye for composition, lighting, and detail to ensure every shot meets the creative vision of the project.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="portfolio" class="py-5">
-        <div class="container">
-            <div class="text-center mb-5" data-aos="fade-up">
-                <h2 class="section-title">Projects Portfolio</h2>
-                <hr class="title-hr">
-            </div>
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="card portfolio-card h-100">
-                        <img src="images/rock-paper-scissors.png" class="card-img-top" alt="Rock Paper Scissors Game Project">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title fw-semibold">Rock Paper Scissors Game</h5>
-                            <p class="card-text text-muted small">Category: Web App</p>
-                            <p class="card-text flex-grow-1">An interactive Rock Paper Scissors game built with fundamental web technologies.</p>
-                            <button class="btn btn-sm btn-primary-custom mt-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal1">View Details</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                    <div class="card portfolio-card h-100">
-                        <img src="images/movie-tvshow.png" class="card-img-top" alt="Movie & TV Show List Project">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title fw-semibold">Movie & TV Show List</h5>
-                            <p class="card-text text-muted small">Category: Web App / API</p>
-                            <p class="card-text flex-grow-1">A movie discovery web app using TheMovieDB API, built with vanilla JavaScript.</p>
-                             <button class="btn btn-sm btn-primary-custom mt-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal2">View Details</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="card portfolio-card h-100">
-                        <img src="images/truck-rental-dashboard-preview.png" class="card-img-top" alt="PT. Mitra Buana Suradinata Truck Rental Website Project">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title fw-semibold">PT. Mitra Buana Suradinata Truck Rental Website</h5>
-                            <p class="card-text text-muted small">Category: Web Application, Admin Dashboard</p>
-                            <p class="card-text flex-grow-1">Developed a comprehensive admin management dashboard and robust backend for a truck rental service.</p>
-                            <button class="btn btn-sm btn-primary-custom mt-auto" data-bs-toggle="modal" data-bs-target="#portfolioModalPTMBS">View Details</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="card portfolio-card h-100">
-                        <img src="images/tictactoe.png" class="card-img-top" alt="Tic Tac Toe Game Project">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title fw-semibold">Tic Tac Toe Game</h5>
-                            <p class="card-text text-muted small">Category: Web App</p>
-                            <p class="card-text flex-grow-1">A classic Tic Tac Toe game page built with semantic HTML and modern JavaScript.</p>
-                            <button class="btn btn-sm btn-primary-custom mt-auto" data-bs-toggle="modal" data-bs-target="#portfolioModalTicTacToe">View Details</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="card portfolio-card h-100">
-                        <img src="images/susun15.jpg" class="card-img-top" alt="15 Puzzle Game Project">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title fw-semibold">15 Puzzle Game</h5>
-                            <p class="card-text text-muted small">Category: Mobile Game</p>
-                            <p class="card-text flex-grow-1">A simple puzzle game of arranging random numbers from 1 to 15, built for the Android platform.</p>
-                            <button class="btn btn-sm btn-primary-custom mt-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal4">View Details</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                    <div class="card portfolio-card h-100">
-                        <img src="images/color-palette.png" class="card-img-top" alt="Color Palette Generator Project">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title fw-semibold">Color Palette Generator</h5>
-                            <p class="card-text text-muted small">Category: Web App / Utility</p>
-                            <p class="card-text flex-grow-1">A web-based tool to create and copy random color palette hex codes instantly.</p>
-                            <button class="btn btn-sm btn-primary-custom mt-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal5">View Details</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
-                    <div class="card portfolio-card h-100">
-                        <img src="images/video.png" class="card-img-top" alt="Mozaik Video Project">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title fw-semibold">Mozaik</h5>
-                            <p class="card-text text-muted small">Category: Video Project</p>
-                            <p class="card-text flex-grow-1">A personal video project combining poetry and visuals to convey a heartfelt message.</p>
-                            <button class="btn btn-sm btn-primary-custom mt-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal3">View Details</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="py-5 bg-light-custom">
-        <div class="container">
-            <div class="text-center mb-5" data-aos="fade-up">
-                <h2 class="section-title">Contact Me</h2>
-                <hr class="title-hr">
-            </div>
-            <div class="row justify-content-center">
-                <div class="col-lg-8 text-center" data-aos="fade-up" data-aos-delay="100">
-                    <p class="lead mb-4">I'd love to hear from you! Feel free to contact me through any of the platforms below or send me an email directly.</p>
-                    <div class="contact-links-container">
-                        <a href="mailto:denis2002yunda@gmail.com" class="btn btn-lg btn-primary-custom mb-3 mx-2">
-                            <i class="fas fa-envelope me-2"></i> Email Me
-                        </a>
-                        <a href="https://www.linkedin.com/in/denisyunda/" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-info text-white mb-3 mx-2" style="background-color: #0077B5; border-color: #0077B5;">
-                            <i class="fab fa-linkedin me-2"></i> LinkedIn
-                        </a>
-                        <a href="https://instagram.com/denisyundaa" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-danger mb-3 mx-2" style="background-color: #E4405F; border-color: #E4405F;">
-                            <i class="fab fa-instagram me-2"></i> Instagram
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="pixel-btn py-3 px-6">Contact Me</a>
+                        <a href="assets/CV-DenisYundaPutriKurnia.pdf" target="_blank" download="CV_DenisYunda.pdf" class="pixel-btn bg-transparent hover:bg-white hover:text-black py-3 px-6">
+                            Download CV <i class="fas fa-download ml-2"></i>
                         </a>
                     </div>
                 </div>
@@ -211,270 +87,440 @@
         </div>
     </section>
 
-    <footer class="footer text-center py-4 text-white">
-        <div class="container">
-            <p class="mb-2">© <span id="currentYear"></span> Denis Yunda. All Rights Reserved.</p>
-            <div class="mt-2">
-                 <a href="https://www.linkedin.com/in/denisyunda/" target="_blank" class="text-white me-3"><i class="fab fa-linkedin fa-lg"></i></a>
-                <a href="https://github.com/denisyundaa" target="_blank" class="text-white me-3"><i class="fab fa-github fa-lg"></i></a>
-                <a href="https://instagram.com/denisyundaa" target="_blank" class="text-white"><i class="fab fa-instagram fa-lg"></i></a>
+    <!-- ================= SERVICES SECTION ================= -->
+    <section id="services" class="py-20 px-4 md:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-[#ffeb3b] text-xl md:text-2xl text-shadow mb-4">Services & Expertise</h2>
+                <div class="h-1 w-16 bg-[#ff69b4] mx-auto"></div>
             </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="pixel-card p-6 md:p-8 text-center flex flex-col items-center">
+                    <i class="fas fa-laptop-code text-4xl text-[#ffeb3b] mb-4 text-shadow"></i>
+                    <h4 class="text-xs md:text-sm text-[#ffeb3b] mb-4 leading-relaxed">Front-End Development</h4>
+                    <p class="font-body text-gray-300 text-sm">Crafting responsive, modern websites and intuitive user interfaces. My work focuses on bringing designs to life with clean code for a seamless user experience across all devices.</p>
+                </div>
+                <div class="pixel-card p-6 md:p-8 text-center flex flex-col items-center">
+                    <i class="fas fa-video text-4xl text-[#ffeb3b] mb-4 text-shadow"></i>
+                    <h4 class="text-xs md:text-sm text-[#ffeb3b] mb-4 leading-relaxed">Videography</h4>
+                    <p class="font-body text-gray-300 text-sm">Producing compelling video content from concept to final cut. I specialize in storytelling through motion for promotional material, events, or creative projects.</p>
+                </div>
+                <div class="pixel-card p-6 md:p-8 text-center flex flex-col items-center">
+                    <i class="fas fa-camera-retro text-4xl text-[#ffeb3b] mb-4 text-shadow"></i>
+                    <h4 class="text-xs md:text-sm text-[#ffeb3b] mb-4 leading-relaxed">Camera Operation</h4>
+                    <p class="font-body text-gray-300 text-sm">Providing skilled camera operation with a keen eye for composition, lighting, and detail to ensure every shot meets the creative vision of the project.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PORTFOLIO SECTION ================= -->
+    <section id="portfolio" class="py-20 px-4 md:px-8 bg-[#211c47] border-y-4 border-black">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-[#ffeb3b] text-xl md:text-2xl text-shadow mb-4">Projects Portfolio</h2>
+                <div class="h-1 w-16 bg-[#ff69b4] mx-auto"></div>
+            </div>
+            
+            <!-- Grid Container (Akan diisi secara otomatis oleh JavaScript) -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Data dimasukkan via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section id="contact" class="py-20 px-4 md:px-8 text-center max-w-4xl mx-auto">
+        <h2 class="text-[#ffeb3b] text-xl md:text-2xl text-shadow mb-4">Contact Me</h2>
+        <div class="h-1 w-16 bg-[#ff69b4] mx-auto mb-10"></div>
+        
+        <p class="font-body text-gray-300 mb-8 text-lg">I'd love to hear from you! Feel free to contact me through any of the platforms below or send me an email directly.</p>
+        
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="mailto:denis2002yunda@gmail.com" class="pixel-btn py-4 px-6 text-xs bg-white text-black hover:bg-gray-200 border-black">
+                <i class="fas fa-envelope text-lg mr-2"></i> Email Me
+            </a>
+            <a href="https://www.linkedin.com/in/denisyunda/" target="_blank" class="pixel-btn py-4 px-6 text-xs bg-[#0077B5] border-black">
+                <i class="fab fa-linkedin text-lg mr-2"></i> LinkedIn
+            </a>
+            <a href="https://instagram.com/denisyundaa" target="_blank" class="pixel-btn py-4 px-6 text-xs bg-[#E4405F] border-black">
+                <i class="fab fa-instagram text-lg mr-2"></i> Instagram
+            </a>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-[#1a1638] border-t-4 border-black text-center py-8">
+        <p class="text-[0.6rem] text-gray-400 mb-4">© <span id="currentYear"></span> Denis Yunda. All Rights Reserved.</p>
+        <div class="flex justify-center gap-6">
+            <a href="https://www.linkedin.com/in/denisyunda/" target="_blank" class="text-white hover:text-[#ffeb3b] text-xl clickable"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/denisyundaa" target="_blank" class="text-white hover:text-[#ffeb3b] text-xl clickable"><i class="fab fa-github"></i></a>
+            <a href="https://instagram.com/denisyundaa" target="_blank" class="text-white hover:text-[#ffeb3b] text-xl clickable"><i class="fab fa-instagram"></i></a>
         </div>
     </footer>
 
-    <div class="modal fade" id="portfolioModal1" tabindex="-1" aria-labelledby="portfolioModal1Label" aria-hidden="true">
-        <div class="modal-dialog modal-xl modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header"><h5 class="modal-title" id="portfolioModal1Label">Case Study: Rock Paper Scissors Game</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-lg-7 mb-4 mb-lg-0"><img src="images/rock-paper-scissors.png" class="img-fluid rounded shadow-sm" alt="Proyek 1 Detail"></div>
-                        <div class="col-lg-5">
-                            <h4 class="fw-semibold">The Challenge</h4>
-                            <p class="text-muted">The goal was to build a fully functional and interactive Rock Paper Scissors game using only fundamental web technologies (HTML, CSS, JavaScript) to solidify understanding of DOM manipulation and event handling.</p>
+    <!-- Back to top -->
+    <a href="#hero" class="fixed bottom-6 right-6 pixel-btn bg-[#ffeb3b] text-black hover:bg-white w-12 h-12 rounded-none z-40 text-lg">
+        <i class="fas fa-arrow-up"></i>
+    </a>
 
-                            <h4 class="fw-semibold mt-4">My Role</h4>
-                            <p class="text-muted">I was the sole developer for this project, responsible for the entire process from UI design and layout to implementing the game logic and styling.</p>
-                            
-                            <h4 class="fw-semibold mt-4">Technologies Used</h4>
-                            <ul class="list-unstyled text-muted">
-                                <li><i class="fab fa-html5 primary-text me-2"></i>HTML5 for structure</li>
-                                <li><i class="fab fa-css3-alt primary-text me-2"></i>CSS3 & Bootstrap 5 for styling</li>
-                                <li><i class="fab fa-js-square primary-text me-2"></i>Vanilla JavaScript for game logic</li>
-                            </ul>
-
-                            <h4 class="fw-semibold mt-4">The Outcome</h4>
-                            <p class="text-muted">The result is a responsive, engaging web-based game where a player competes against the computer. The project successfully demonstrates core JavaScript skills in a fun, interactive format.</p>
-                            <a href="https://denisyundaa.github.io/rock-paper-scissors/" class="btn btn-primary-custom btn-sm mt-3" target="_blank">View Live Project <i class="fas fa-external-link-alt ms-1"></i></a>
-                        </div>
+    <!-- ================= GLOBAL MODAL TEMPLATE ================= -->
+    <!-- Modal ini hanya satu, isinya akan diganti-ganti oleh JavaScript! -->
+    <div id="project-modal" class="fixed inset-0 bg-black/80 z-[100] hidden items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div class="bg-[#2b265c] border-4 border-white shadow-[10px_10px_0_0_rgba(0,0,0,1)] max-w-5xl w-full my-8 relative flex flex-col modal-enter">
+            <!-- Header -->
+            <div class="border-b-4 border-white p-4 flex justify-between items-center bg-[#211c47]">
+                <h3 id="modal-title" class="text-xs md:text-sm text-[#ffeb3b] uppercase leading-relaxed">Title</h3>
+                <button id="close-modal" class="text-white hover:text-[#ff69b4] text-xl clickable"><i class="fas fa-times"></i></button>
+            </div>
+            <!-- Body -->
+            <div class="p-6 md:p-8 flex flex-col lg:flex-row gap-8 font-body">
+                <div class="lg:w-1/2">
+                    <img id="modal-img" src="" alt="Project Image" class="w-full h-auto border-4 border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] bg-white object-cover">
+                </div>
+                <div class="lg:w-1/2 text-gray-300">
+                    <h4 class="font-bold text-white text-lg mb-2 border-b-2 border-dashed border-gray-600 pb-2 font-['Press_Start_2P'] text-[0.6rem]">The Challenge</h4>
+                    <p id="modal-challenge" class="mb-4 text-sm"></p>
+                    
+                    <h4 class="font-bold text-white text-lg mb-2 border-b-2 border-dashed border-gray-600 pb-2 font-['Press_Start_2P'] text-[0.6rem]">My Role</h4>
+                    <p id="modal-role" class="mb-4 text-sm"></p>
+                    
+                    <div id="modal-team-container" class="hidden mb-4">
+                        <h4 class="font-bold text-white text-lg mb-2 border-b-2 border-dashed border-gray-600 pb-2 font-['Press_Start_2P'] text-[0.6rem]">Team Collaboration</h4>
+                        <ul id="modal-team" class="list-disc list-inside text-sm"></ul>
                     </div>
+
+                    <h4 class="font-bold text-white text-lg mb-2 border-b-2 border-dashed border-gray-600 pb-2 font-['Press_Start_2P'] text-[0.6rem]">Technologies Used</h4>
+                    <ul id="modal-tech" class="list-none mb-4 text-sm flex flex-col gap-1"></ul>
+
+                    <h4 class="font-bold text-white text-lg mb-2 border-b-2 border-dashed border-gray-600 pb-2 font-['Press_Start_2P'] text-[0.6rem]">The Outcome</h4>
+                    <p id="modal-outcome" class="mb-6 text-sm"></p>
+
+                    <a id="modal-link" href="#" target="_blank" class="pixel-btn py-3 px-6 text-[0.6rem]">
+                        <span id="modal-link-text">View Live Project</span> <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="modal fade" id="portfolioModal2" tabindex="-1" aria-labelledby="portfolioModal2Label" aria-hidden="true">
-         <div class="modal-dialog modal-xl modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header"><h5 class="modal-title" id="portfolioModal2Label">Case Study: Movie & TV Show Discovery</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-lg-7 mb-4 mb-lg-0"><img src="images/movie-tvshow.png" class="img-fluid rounded shadow-sm" alt="Proyek 2 Detail"></div>
-                        <div class="col-lg-5">
-                            <h4 class="fw-semibold">The Challenge</h4>
-                            <p class="text-muted">The main challenge was to create a client-side application that could communicate with a third-party API (TheMovieDB), fetch data asynchronously, and display it dynamically to the user in a clean and intuitive interface.</p>
 
-                            <h4 class="fw-semibold mt-4">My Role</h4>
-                            <p class="text-muted">As the front-end developer, I designed the user interface, managed the API integration, implemented the search functionality, and ensured the application was fully responsive.</p>
-                            
-                            <h4 class="fw-semibold mt-4">Technologies Used</h4>
-                            <ul class="list-unstyled text-muted">
-                                <li><i class="fab fa-html5 primary-text me-2"></i>HTML5 for structure</li>
-                                <li><i class="fab fa-css3-alt primary-text me-2"></i>Bootstrap 5 for responsive layout</li>
-                                <li><i class="fab fa-js-square primary-text me-2"></i>JavaScript (Fetch API) for data retrieval</li>
-                            </ul>
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. Sound Effect Logic ---
+            const clickSound = document.getElementById('click-sound');
+            const playClickSound = () => {
+                // Reset audio to start and play (dibungkus try-catch agar browser tidak error jika audio di-block)
+                try {
+                    clickSound.currentTime = 0.5;
+                    clickSound.play();
+                } catch(e) {}
+            };
+            
+            // Tambahkan event listener ke semua tag <a> dan <button>
+            document.querySelectorAll('a, button, .clickable').forEach(el => {
+                el.addEventListener('click', playClickSound);
+            });
 
-                            <h4 class="fw-semibold mt-4">The Outcome</h4>
-                            <p class="text-muted">This project successfully demonstrates the ability to work with external APIs. The final product allows users to browse popular movies/TV shows and search for specific titles, showcasing practical front-end skills.</p>
-                            <a href="https://denisyundaa.github.io/movie-tvshow-list/" class="btn btn-primary-custom btn-sm mt-3" target="_blank">View Live Project <i class="fas fa-external-link-alt ms-1"></i></a>
-                        </div>
+            // --- 2. Update Year ---
+            document.getElementById('currentYear').innerText = new Date().getFullYear();
+
+            // --- 3. Typed.js Initialization ---
+            new Typed('#typed-text', {
+                strings: ['Front-End Developer', 'Videographer', 'Camera Operator', 'Video Editor'],
+                typeSpeed: 60,
+                backSpeed: 40,
+                loop: true
+            });
+
+            // --- 4. Portfolio Data Array (Mudah diedit!) ---
+            // Data array ini menggantikan beratus-ratus baris HTML Modal.
+            const projects = [
+                {
+                    id: 'skripsi',
+                    title: "BISINDO Alphabet Web App (Skripsi)",
+                    category: "Machine Learning / Web App",
+                    shortDesc: "Website untuk deteksi alfabet BISINDO (project penelitian untuk skripsi)",
+                    cardImg: "images/skripsi-bisindo.png",
+                    modalImg: "images/skripsi-bisindo.png",
+                    challenge: "Building a real-time sign language detection system that accurately translates BISINDO alphabets using computer vision.",
+                    role: "Full-stack developer & Machine Learning researcher.",
+                    tech: [
+                        "<i class='fab fa-python text-[#ffeb3b] w-5 text-center'></i> Python, OpenCV, MediaPipe", 
+                        "<i class='fas fa-brain text-[#ffeb3b] w-5 text-center'></i> Random Forest", 
+                        "<i class='fas fa-server text-[#ffeb3b] w-5 text-center'></i> Flask & Flask-SocketIO"
+                    ],
+                    outcome: "Successfully deployed a web app that helps bridge the communication gap using real-time ML detection.",
+                    link: "https://bisindodeafcomm.site",
+                    linkText: "View Live Project"
+                },
+                {
+                    id: 'redcomm',
+                    title: "L'Oréal Live Stream Project",
+                    category: "Live Streaming / Broadcast",
+                    shortDesc: "Managed multi-camera setups and acted as co-host for L'Oréal's promotional campaigns at Redcomm Indonesia.",
+                    cardImg: "images/redcomm.jpg",
+                    modalImg: "images/redcomm.jpg",
+                    challenge: "Handling live audio production and technical troubleshooting utilizing two-channel audio interfaces and external mixers to ensure optimal broadcast quality.",
+                    role: "Freelance Live Stream Operator & Co-Host",
+                    team: ["Collaborated closely with project coordinators to maintain seamless technical operations."],
+                    tech: [
+                        "<i class='fas fa-video text-[#ffeb3b] w-5 text-center'></i> OBS Studio & Stream Deck", 
+                        "<i class='fas fa-music text-[#ffeb3b] w-5 text-center'></i> Audio Mixers", 
+                        "<i class='fab fa-tiktok text-[#ffeb3b] w-5 text-center'></i> TikTok Live Center"
+                    ],
+                    outcome: "Successfully presented products, interacted dynamically with the audience, and boosted viewer engagement during live sessions.",
+                    link: "https://lnkd.in/p/gEfedVuc",
+                    linkText: "Professional Experience"
+                },
+                {
+                    id: 'ptmbs',
+                    title: "PT. Mitra Buana Suradinata Truck Rental",
+                    category: "Web Application, Admin Dashboard",
+                    shortDesc: "Developed a comprehensive admin management dashboard and robust backend for a truck rental service.",
+                    cardImg: "images/truck-rental-dashboard-preview.png",
+                    modalImg: "images/truck-rental-dashboard-preview.png",
+                    challenge: "As part of a 3-month research internship, the objective was to develop an efficient web-based system for PT. Mitra Buana Suradinata to manage their truck rental operations, specifically focusing on an administrative dashboard that streamlines order processing and vehicle management.",
+                    role: "Backend Developer (API & Database Design). Responsible for designing the admin management dashboard, and handling the entire database management.",
+                    team: ["Taufiq: Spearheaded the frontend development, ensuring an intuitive and engaging user interface.", "Dini: Managed the research report aspect and served as the key liaison."],
+                    tech: ["<i class='fab fa-php text-[#ffeb3b] w-5 text-center'></i> PHP for Backend Logic", "<i class='fas fa-database text-[#ffeb3b] w-5 text-center'></i> MySQL for Database Management", "<i class='fas fa-server text-[#ffeb3b] w-5 text-center'></i> Apache Server", "<i class='fab fa-html5 text-[#ffeb3b] w-5 text-center'></i> HTML5, CSS3, JS & Bootstrap 5 (Frontend)"],
+                    outcome: "The project resulted in a robust and user-friendly administrative dashboard capable of efficiently managing truck rental orders, tracking their statuses, maintaining vehicle inventory, and generating reports.",
+                    link: "https://github.com/denisyundaa/rental-truck",
+                    linkText: "View Repository"
+                },
+                {
+                    id: 'kampusmengajar',
+                    title: "Kampus Mengajar Batch 7",
+                    category: "Education / Leadership",
+                    shortDesc: "Led a team in implementing innovative learning programs focusing on technology integration at SMPN 159 Jakarta.",
+                    cardImg: "images/kampus-mengajar.jpeg",
+                    modalImg: "images/kampus-mengajar.jpeg",
+                    challenge: "Designing and facilitating interactive workshops to introduce the Scratch application and enhance students' computational thinking and problem-solving abilities.",
+                    role: "Captain Team",
+                    team: ["Led a team of 5 students", "Collaborated with school teachers and staff"],
+                    tech: [
+                        "<i class='fas fa-chalkboard-teacher text-[#ffeb3b] w-5 text-center'></i> Leadership & Teaching", 
+                        "<i class='fas fa-laptop-code text-[#ffeb3b] w-5 text-center'></i> Scratch Application"
+                    ],
+                    outcome: "Successfully developed and executed strategies that improved students' literacy and numeracy learning outcomes.",
+                    link: "https://lnkd.in/p/gyEzGphs",
+                    linkText: "Leadership Experience"
+                },
+                {
+                    id: 'volunteer-multimedia',
+                    title: "Multimedia & Live Stream Volunteer",
+                    category: "Videography / Live Streaming",
+                    shortDesc: "Contributed to live event broadcasts and YouTube productions for Yayasan Sherasa Nusantara Ministry, Gereja Mula Mula, and GSKI.",
+                    cardImg: "images/volunteer.jpeg",
+                    modalImg: "images/volunteer.jpeg",
+                    challenge: "Ensuring high-quality video content capture and seamless transitions for engaging online audiences during live events.",
+                    role: "Camera Operator & Video Switcher",
+                    tech: [
+                        "<i class='fas fa-camera text-[#ffeb3b] w-5 text-center'></i> Camera Operation", 
+                        "<i class='fas fa-desktop text-[#ffeb3b] w-5 text-center'></i> OBS Studio"
+                    ],
+                    outcome: "Delivered consistent and high-quality live event broadcasts and YouTube productions over several years.",
+                    link: "https://www.linkedin.com/in/denisyunda/details/experience/",
+                    linkText: "Volunteer Experience"
+                },
+                {
+                    id: 'sistech',
+                    title: "SISTECH Front-End Mentorship",
+                    category: "Course / Mentorship",
+                    shortDesc: "Participated in a comprehensive mentorship program focused on Front End Engineering by RISTEK Fasilkom UI.",
+                    cardImg: "images/sistech.png",
+                    modalImg: "images/sistech.png",
+                    challenge: "Engaging in intensive mentorship sessions to accelerate professional development, career readiness, and practical skills in the tech industry.",
+                    role: "Front-End Engineering Mentee",
+                    tech: [
+                        "<i class='fab fa-html5 text-[#ffeb3b] w-5 text-center'></i> HTML5 & CSS3", 
+                        "<i class='fab fa-js-square text-[#ffeb3b] w-5 text-center'></i> JavaScript"
+                    ],
+                    outcome: "Developed a strong portfolio of front-end projects and gained valuable insights from industry mentors.",
+                    link: "https://lnkd.in/p/gNWSgNQT",
+                    linkText: "Course Experience"
+                },
+                {
+                    id: 'rockpaper',
+                    title: "Rock Paper Scissors Game",
+                    category: "Web App",
+                    shortDesc: "An interactive Rock Paper Scissors game built with fundamental web technologies.",
+                    cardImg: "images/rock-paper-scissors.png",
+                    modalImg: "images/rock-paper-scissors.png",
+                    challenge: "The goal was to build a fully functional and interactive Rock Paper Scissors game using only fundamental web technologies (HTML, CSS, JavaScript) to solidify understanding of DOM manipulation and event handling.",
+                    role: "I was the sole developer for this project, responsible for the entire process from UI design and layout to implementing the game logic and styling.",
+                    tech: ["<i class='fab fa-html5 text-[#ffeb3b] w-5 text-center'></i> HTML5 for structure", "<i class='fab fa-css3-alt text-[#ffeb3b] w-5 text-center'></i> CSS3 & Bootstrap 5 for styling", "<i class='fab fa-js-square text-[#ffeb3b] w-5 text-center'></i> Vanilla JavaScript for game logic"],
+                    outcome: "The result is a responsive, engaging web-based game where a player competes against the computer. The project successfully demonstrates core JavaScript skills in a fun, interactive format.",
+                    link: "https://denisyundaa.github.io/rock-paper-scissors/",
+                    linkText: "View Live Project"
+                },
+                {
+                    id: 'movietv',
+                    title: "Movie & TV Show List",
+                    category: "Web App / API",
+                    shortDesc: "A movie discovery web app using TheMovieDB API, built with vanilla JavaScript.",
+                    cardImg: "images/movie-tvshow.png",
+                    modalImg: "images/movie-tvshow.png",
+                    challenge: "The main challenge was to create a client-side application that could communicate with a third-party API (TheMovieDB), fetch data asynchronously, and display it dynamically to the user in a clean and intuitive interface.",
+                    role: "As the front-end developer, I designed the user interface, managed the API integration, implemented the search functionality, and ensured the application was fully responsive.",
+                    tech: ["<i class='fab fa-html5 text-[#ffeb3b] w-5 text-center'></i> HTML5 for structure", "<i class='fab fa-css3-alt text-[#ffeb3b] w-5 text-center'></i> Bootstrap 5 for responsive layout", "<i class='fab fa-js-square text-[#ffeb3b] w-5 text-center'></i> JavaScript (Fetch API) for data retrieval"],
+                    outcome: "This project successfully demonstrates the ability to work with external APIs. The final product allows users to browse popular movies/TV shows and search for specific titles, showcasing practical front-end skills.",
+                    link: "https://denisyundaa.github.io/movie-tvshow-list/",
+                    linkText: "View Live Project"
+                },
+                {
+                    id: 'tictactoe',
+                    title: "Tic Tac Toe Game",
+                    category: "Web App",
+                    shortDesc: "A classic Tic Tac Toe game page built with semantic HTML and modern JavaScript.",
+                    cardImg: "images/tictactoe.png",
+                    modalImg: "images/tictactoe.png",
+                    challenge: "The main goal was to create a clean, interactive Tic Tac Toe game and structure it within a semantic landing page. The project focuses on pure JavaScript for game logic and modern CSS for layout.",
+                    role: "As the sole developer, I was responsible for structuring the HTML semantically, designing the UI/UX for both the game and the landing page, and implementing the game's core logic with JavaScript.",
+                    tech: ["<i class='fab fa-html5 text-[#ffeb3b] w-5 text-center'></i> Semantic HTML5 for structure", "<i class='fab fa-css3-alt text-[#ffeb3b] w-5 text-center'></i> CSS3 (Flexbox & Grid) for styling", "<i class='fab fa-js-square text-[#ffeb3b] w-5 text-center'></i> Vanilla JavaScript for game logic"],
+                    outcome: "The result is a fully functional, responsive Tic Tac Toe game presented on a simple, one-page website. This project effectively showcases skills in DOM manipulation, event handling, and modern web layout techniques.",
+                    link: "https://denisyundaa.github.io/tictactoe/",
+                    linkText: "View Live Project"
+                },
+                {
+                    id: 'susun15',
+                    title: "15 Puzzle Game",
+                    category: "Mobile Game",
+                    shortDesc: "A simple puzzle game of arranging random numbers from 1 to 15, built for the Android platform.",
+                    cardImg: "images/susun15.jpg",
+                    modalImg: "images/susun15.jpg",
+                    challenge: "The goal was to create a classic 15 Puzzle sliding game for Android. The main challenge was to implement the core game logic, including tile shuffling, valid move detection, and win-state checking, within the Java mobile environment.",
+                    role: "As the sole developer, I was responsible for designing the user interface in XML, developing the game's logic in Java, and packaging it into a functional Android application.",
+                    tech: ["<i class='fab fa-java text-[#ffeb3b] w-5 text-center'></i> Programming Language: Java", "<i class='fab fa-android text-[#ffeb3b] w-5 text-center'></i> Software: Android Studio"],
+                    outcome: "The result is a simple yet fully functional mobile game that demonstrates foundational skills in Android app development and object-oriented programming with Java.",
+                    link: "https://github.com/denisyundaa/puzzle_susun-lima-belas",
+                    linkText: "View Source Code"
+                },
+                {
+                    id: 'colorpalette',
+                    title: "Color Palette Generator",
+                    category: "Web App / Utility",
+                    shortDesc: "A web-based tool to create and copy random color palette hex codes instantly.",
+                    cardImg: "images/color-palette.png",
+                    modalImg: "images/color-palette.png",
+                    challenge: "To build a fast, user-friendly tool for designers to generate color schemes. The main technical challenge was creating an efficient random color generation logic and a seamless 'click-to-copy' clipboard feature using vanilla JavaScript.",
+                    role: "As the sole developer, I designed the minimalist UI, wrote the color generation algorithm, and implemented all the interactive features to ensure a smooth and intuitive user experience.",
+                    tech: ["<i class='fab fa-html5 text-[#ffeb3b] w-5 text-center'></i> HTML5 for structure", "<i class='fab fa-css3-alt text-[#ffeb3b] w-5 text-center'></i> CSS3 for styling", "<i class='fab fa-js-square text-[#ffeb3b] w-5 text-center'></i> JavaScript for all interactivity"],
+                    outcome: "The result is a lightweight and practical web utility that provides instant color palettes. This project showcases proficiency in DOM manipulation and creating useful, interactive front-end tools from scratch.",
+                    link: "https://denisyundaa.github.io/color-palette/",
+                    linkText: "View Live Site"
+                },
+                {
+                    id: 'typingtest',
+                    title: "8-Bit Typing Speed Test",
+                    category: "Web Game",
+                    shortDesc: "8-bit typing speed test game built with JavaScript.",
+                    cardImg: "images/typing-test.png",
+                    modalImg: "images/typing-test.png",
+                    challenge: "Creating a highly responsive typing mechanism with real-time WPM calculation and visual feedback.",
+                    role: "Front-End Developer",
+                    tech: ["<i class='fab fa-js-square text-[#ffeb3b] w-5 text-center'></i> JavaScript", "<i class='fab fa-html5 text-[#ffeb3b] w-5 text-center'></i> HTML", "<i class='fab fa-css3-alt text-[#ffeb3b] w-5 text-center'></i> CSS"],
+                    outcome: "An engaging retro-themed typing game to test speed and accuracy.",
+                    link: "https://denisyundaa.github.io/typing-test/",
+                    linkText: "View Live Site"
+                },
+                {
+                    id: 'congratulationsgf',
+                    title: "Congratulations Web",
+                    category: "Web Page",
+                    shortDesc: "A personalized congratulations web page built with HTML and CSS.",
+                    cardImg: "images/congratulations.png",
+                    modalImg: "images/congratulations.png",
+                    challenge: "Crafting a meaningful and visually pleasing static webpage as a personal gift.",
+                    role: "Front-End Developer / Designer",
+                    tech: ["<i class='fab fa-html5 text-[#ffeb3b] w-5 text-center'></i> HTML", "<i class='fab fa-css3-alt text-[#ffeb3b] w-5 text-center'></i> CSS"],
+                    outcome: "A thoughtful, custom-coded interactive greeting card.",
+                    link: "https://github.com/denisyundaa/congratulations-web-for-gf",
+                    linkText: "View Repository"
+                }
+            ];
+
+            // --- 5. Generate Portfolio Grid Dinamis ---
+            const gridContainer = document.getElementById('portfolio-grid');
+            
+            projects.forEach(proj => {
+                const card = document.createElement('div');
+                card.className = "pixel-card flex flex-col h-full";
+                card.innerHTML = `
+                    <div class="h-48 border-b-4 border-[#7c83fd] overflow-hidden bg-white">
+                        <img src="${proj.cardImg}" alt="${proj.title}" class="w-full h-full object-cover">
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="portfolioModalPTMBS" tabindex="-1" aria-labelledby="portfolioModalPTMBSLabel" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="portfolioModalPTMBSLabel">Case Study: PT. Mitra Buana Suradinata Truck Rental Website</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-lg-7 mb-4 mb-lg-0">
-                        <img src="images/truck-rental-dashboard-main.png" class="img-fluid rounded shadow-sm" alt="Truck Rental Dashboard Main View">
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h3 class="text-xs md:text-sm text-[#ffeb3b] mb-2 leading-relaxed text-shadow">${proj.title}</h3>
+                        <p class="text-[0.6rem] text-gray-400 mb-4 font-body block font-bold tracking-widest uppercase">${proj.category}</p>
+                        <p class="text-sm text-gray-300 font-body mb-6 flex-grow">${proj.shortDesc}</p>
+                        <button class="pixel-btn w-full py-3 open-modal-btn" data-id="${proj.id}">VIEW DETAILS</button>
                     </div>
-                    <div class="col-lg-5">
-                        <h4 class="fw-semibold">The Challenge</h4>
-                        <p class="text-muted">As part of a 3-month research internship, the objective was to develop an efficient web-based system for PT. Mitra Buana Suradinata to manage their truck rental operations, specifically focusing on an administrative dashboard that streamlines order processing and vehicle management.</p>
+                `;
+                gridContainer.appendChild(card);
+            });
 
-                        <h4 class="fw-semibold mt-4">My Role</h4>
-                        <p class="text-muted">I was responsible for the backend development, designing and implementing the admin management dashboard, and handling the entire database management. This included creating APIs for data interaction, ensuring data integrity, and developing the core logic for order tracking, status updates, and vehicle inventory.</p>
+            // --- 6. Modal Logic ---
+            const modal = document.getElementById('project-modal');
+            const closeBtn = document.getElementById('close-modal');
 
-                        <h4 class="fw-semibold mt-4">Team Collaboration</h4>
-                        <ul class="list-unstyled text-muted">
-                            <li><i class="fas fa-code primary-text me-2"></i>Taufiq: Spearheaded the frontend development, ensuring an intuitive and engaging user interface for both customers and administrators.</li>
-                            <li><i class="fas fa-lightbulb primary-text me-2"></i>Dini: Managed the research report aspect of our internship and served as the key liaison for communication between our intern team and the company.</li>
-                        </ul>
-
-                        <h4 class="fw-semibold mt-4">Technologies Used</h4>
-                        <ul class="list-unstyled text-muted">
-                            <li><i class="fab fa-php primary-text me-2"></i>PHP for Backend Logic</li>
-                            <li><i class="fas fa-database primary-text me-2"></i>MySQL for Database Management</li>
-                            <li><i class="fas fa-server primary-text me-2"></i>Apache Server</li>
-                            <li><i class="fab fa-html5 primary-text me-2"></i>HTML5 for structure</li>
-                            <li><i class="fab fa-css3-alt primary-text me-2"></i>CSS3 & Bootstrap 5 for styling (Frontend)</li>
-                            <li><i class="fab fa-js-square primary-text me-2"></i>JavaScript (Frontend)</li>
-                        </ul>
-
-                        <h4 class="fw-semibold mt-4">The Outcome</h4>
-                        <p class="text-muted">The project resulted in a robust and user-friendly administrative dashboard capable of efficiently managing truck rental orders, tracking their statuses (pending, paid, cancelled), maintaining vehicle inventory, and generating comprehensive transaction reports. My contribution significantly improved the operational workflow for the company's internal management.</p>
-                        <a href="https://github.com/denisyundaa/rental-truck.git" class="btn btn-primary-custom btn-sm mt-3" target="_blank">View Repository <i class="fas fa-external-link-alt ms-1"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="modal fade" id="portfolioModalTicTacToe" tabindex="-1" aria-labelledby="portfolioModalTicTacToeLabel" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="portfolioModalTicTacToeLabel">Case Study: Tic Tac Toe Game</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-lg-7 mb-4 mb-lg-0">
-                        <img src="images/tictactoe.png" class="img-fluid rounded shadow-sm" alt="Tic Tac Toe project details">
-                    </div>
-                    <div class="col-lg-5">
-                        <h4 class="fw-semibold">The Challenge</h4>
-                        <p class="text-muted">The main goal was to create a clean, interactive Tic Tac Toe game and structure it within a semantic landing page. The project focuses on pure JavaScript for game logic and modern CSS for layout.</p>
-
-                        <h4 class="fw-semibold mt-4">My Role</h4>
-                        <p class="text-muted">As the sole developer, I was responsible for structuring the HTML semantically, designing the UI/UX for both the game and the landing page, and implementing the game's core logic with JavaScript.</p>
+            // Buka Modal
+            document.querySelectorAll('.open-modal-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.target.getAttribute('data-id');
+                    const data = projects.find(p => p.id === id);
+                    if(data) {
+                        // Isi data ke modal
+                        document.getElementById('modal-title').innerText = `Case Study: ${data.title}`;
+                        document.getElementById('modal-img').src = data.modalImg;
+                        document.getElementById('modal-challenge').innerText = data.challenge;
+                        document.getElementById('modal-role').innerText = data.role;
                         
-                        <h4 class="fw-semibold mt-4">Technologies Used</h4>
-                        <ul class="list-unstyled text-muted">
-                            <li><i class="fab fa-html5 primary-text me-2"></i>Semantic HTML5 for structure</li>
-                            <li><i class="fab fa-css3-alt primary-text me-2"></i>CSS3 (Flexbox & Grid) for styling</li>
-                            <li><i class="fab fa-js-square primary-text me-2"></i>Vanilla JavaScript for game logic</li>
-                        </ul>
+                        // Team (jika ada)
+                        const teamContainer = document.getElementById('modal-team-container');
+                        const teamList = document.getElementById('modal-team');
+                        if(data.team) {
+                            teamContainer.classList.remove('hidden');
+                            teamList.innerHTML = data.team.map(t => `<li class="mb-1">${t}</li>`).join('');
+                        } else {
+                            teamContainer.classList.add('hidden');
+                        }
 
-                        <h4 class="fw-semibold mt-4">The Outcome</h4>
-                        <p class="text-muted">The result is a fully functional, responsive Tic Tac Toe game presented on a simple, one-page website. This project effectively showcases skills in DOM manipulation, event handling, and modern web layout techniques without frameworks.</p>
+                        // Tech
+                        document.getElementById('modal-tech').innerHTML = data.tech.map(t => `<li>${t}</li>`).join('');
                         
-                        <a href="https://denisyundaa.github.io/tictactoe/" class="btn btn-primary-custom btn-sm mt-3" target="_blank">View Live Project <i class="fas fa-external-link-alt ms-1"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+                        // Outcome & Link
+                        document.getElementById('modal-outcome').innerText = data.outcome;
+                        document.getElementById('modal-link').href = data.link;
+                        document.getElementById('modal-link-text').innerText = data.linkText;
 
-    <div class="modal fade" id="portfolioModal3" tabindex="-1" aria-labelledby="portfolioModal3Label" aria-hidden="true">
-        <div class="modal-dialog modal-xl modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header"><h5 class="modal-title" id="portfolioModal3Label">Case Study: "Mozaik" Video Project</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-lg-7 mb-4 mb-lg-0"><img src="images/video.png" class="img-fluid rounded shadow-sm" alt="Proyek 3 Detail"></div>
-                        <div class="col-lg-5">
-                            <h4 class="fw-semibold">The Creative Brief</h4>
-                            <p class="text-muted">The objective was to create a short, emotionally resonant video based on a personal poem. The goal was to translate written words into a compelling visual and auditory experience.</p>
-                            
-                            <h4 class="fw-semibold mt-4">My Role</h4>
-                            <p class="text-muted">I was responsible for the entire creative process: writing the script (poem), directing, cinematography (camera operation), and post-production (video editing, sound design).</p>
-                            
-                            <h4 class="fw-semibold mt-4">Software & Tools</h4>
-                            <ul class="list-unstyled text-muted">
-                                <li><i class="fas fa-video primary-text me-2"></i>CapCut for Video Editing</li>
-                                <li><i class="fas fa-wave-square primary-text me-2"></i>Audacity for Audio Recording & Editing</li>
-                                <li><i class="fas fa-camera primary-text me-2"></i>iPhone Camera for shooting</li>
-                            </ul>
+                        // Tampilkan modal (hilangkan class hidden, lock scroll body)
+                        modal.classList.remove('hidden');
+                        modal.classList.add('flex');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
 
-                            <h4 class="fw-semibold mt-4">The Outcome</h4>
-                            <p class="text-muted">The final video, "Mozaik," is a personal piece that effectively blends poetic narration with carefully selected visuals, demonstrating skills in storytelling, video production, and editing.</p>
-                            <a href="https://youtu.be/6rARHojxBUI?si=m5aaORE2hE8jtFT4" class="btn btn-primary-custom btn-sm mt-3" target="_blank">Watch on YouTube <i class="fas fa-external-link-alt ms-1"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+            // Tutup Modal
+            const closeModal = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = 'auto'; // kembalikan scroll
+            };
 
-    <div class="modal fade" id="portfolioModal4" tabindex="-1" aria-labelledby="portfolioModal4Label" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="portfolioModal4Label">Case Study: 15 Puzzle Game</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-lg-7 mb-4 mb-lg-0">
-                        <img src="images/susun15.jpg" class="img-fluid rounded shadow-sm" alt="15 Puzzle Game Project Detail">
-                    </div>
-                    <div class="col-lg-5">
-                        <h4 class="fw-semibold">The Challenge</h4>
-                        <p class="text-muted">The goal was to create a classic 15 Puzzle sliding game for Android. The main challenge was to implement the core game logic, including tile shuffling, valid move detection, and win-state checking, within the Java mobile environment.</p>
-                        
-                        <h4 class="fw-semibold mt-4">My Role</h4>
-                        <p class="text-muted">As the sole developer, I was responsible for designing the user interface in XML, developing the game's logic in Java, and packaging it into a functional Android application.</p>
-                        
-                        <h4 class="fw-semibold mt-4">Technologies Used</h4>
-                        <ul class="list-unstyled text-muted">
-                            <li><i class="fab fa-java primary-text me-2"></i>Programming Language: Java</li>
-                            <li><i class="fab fa-android primary-text me-2"></i>Software: Android Studio</li>
-                        </ul>
-
-                        <h4 class="fw-semibold mt-4">The Outcome</h4>
-                        <p class="text-muted">The result is a simple yet fully functional mobile game that demonstrates foundational skills in Android app development and object-oriented programming with Java.</p>
-                        <a href="https://github.com/denisyundaa/puzzle_susun-lima-belas" class="btn btn-primary-custom btn-sm mt-3" target="_blank">View Source Code <i class="fas fa-external-link-alt ms-1"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    </div>
-
-    <div class="modal fade" id="portfolioModal5" tabindex="-1" aria-labelledby="portfolioModal5Label" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="portfolioModal5Label">Case Study: Color Palette Generator</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-lg-7 mb-4 mb-lg-0">
-                        <img src="images/color-palette.png" class="img-fluid rounded shadow-sm" alt="Color Palette Generator Project Detail">
-                    </div>
-                    <div class="col-lg-5">
-                        <h4 class="fw-semibold">The Challenge</h4>
-                        <p class="text-muted">To build a fast, user-friendly tool for designers to generate color schemes. The main technical challenge was creating an efficient random color generation logic and a seamless "click-to-copy" clipboard feature using vanilla JavaScript.</p>
-                        
-                        <h4 class="fw-semibold mt-4">My Role</h4>
-                        <p class="text-muted">As the sole developer, I designed the minimalist UI, wrote the color generation algorithm, and implemented all the interactive features to ensure a smooth and intuitive user experience.</p>
-                        
-                        <h4 class="fw-semibold mt-4">Technologies Used</h4>
-                        <ul class="list-unstyled text-muted">
-                            <li><i class="fab fa-html5 primary-text me-2"></i>HTML5 for structure</li>
-                            <li><i class="fab fa-css3-alt primary-text me-2"></i>CSS3 for styling</li>
-                            <li><i class="fab fa-js-square primary-text me-2"></i>JavaScript for all interactivity</li>
-                        </ul>
-
-                        <h4 class="fw-semibold mt-4">The Outcome</h4>
-                        <p class="text-muted">The result is a lightweight and practical web utility that provides instant color palettes. This project showcases proficiency in DOM manipulation and creating useful, interactive front-end tools from scratch.</p>
-                        <a href="https://denisyundaa.github.io/color-palette/" class="btn btn-primary-custom btn-sm mt-3" target="_blank">View Live Site <i class="fas fa-external-link-alt ms-1"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    </div>
-
-
-    <a href="#" class="back-to-top d-flex align-items-center justify-content-center shadow-lg"><i class="fas fa-arrow-up"></i></a>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
-
-    <script src="script.js"></script>
+            closeBtn.addEventListener('click', closeModal);
+            
+            // Tutup modal jika klik area luar (hitam transparan)
+            modal.addEventListener('click', (e) => {
+                if(e.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
 </body>
 </html>
